@@ -1,0 +1,1310 @@
+{
+  "generated_at": "2026-12-02T17:11:23.830302+00:00",
+  "dataset": {
+    "source_file": "Customer Churn (2).csv",
+    "raw_rows": 7043,
+    "cleaned_rows": 7032,
+    "dropped_zero_tenure_rows": 11,
+    "train_rows": 4922,
+    "test_rows": 2110,
+    "split_strategy": "Stratified 70/30 split (random_state=40)",
+    "preprocessing": "Leak-free ColumnTransformer fit on training split only: Median imputation + StandardScaler for numeric features; Most-frequent imputation + OneHotEncoder(handle_unknown='ignore') for categorical features."
+  },
+  "selected_model": {
+    "key": "random_forest",
+    "name": "Random Forest",
+    "selection_criterion": "Highest validated Test ROC-AUC (tie-broken by Churn F1-score and Accuracy)",
+    "metrics": {
+      "accuracy": 0.81,
+      "precision_churn": 0.698,
+      "recall_churn": 0.5027,
+      "f1_churn": 0.5845,
+      "precision_weighted": 0.7997,
+      "recall_weighted": 0.81,
+      "f1_weighted": 0.7991,
+      "roc_auc": 0.8582,
+      "pr_auc": 0.6827
+    },
+    "hyperparameters": {
+      "n_estimators": 500,
+      "max_features": "sqrt",
+      "max_leaf_nodes": 30,
+      "oob_score": true,
+      "random_state": 50
+    }
+  },
+  "models": [
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "description": "Linear classification baseline over one-hot encoded categorical features and standardized numeric features. Delivers calibrated probabilities and transparent feature weights.",
+      "hyperparameters": {
+        "max_iter": 1000,
+        "solver": "lbfgs",
+        "random_state": 40
+      },
+      "test_samples": 2110,
+      "metrics": {
+        "accuracy": 0.8109,
+        "precision_churn": 0.6674,
+        "recall_churn": 0.5758,
+        "f1_churn": 0.6182,
+        "precision_weighted": 0.8041,
+        "recall_weighted": 0.8109,
+        "f1_weighted": 0.8062,
+        "roc_auc": 0.8577,
+        "pr_auc": 0.6741
+      },
+      "class_report": {
+        "retained": {
+          "precision": 0.8536,
+          "recall": 0.8961,
+          "f1_score": 0.8743,
+          "support": 1549
+        },
+        "churned": {
+          "precision": 0.6674,
+          "recall": 0.5758,
+          "f1_score": 0.6182,
+          "support": 561
+        }
+      },
+      "confusion_matrix": {
+        "tn": 1388,
+        "fp": 161,
+        "fn": 238,
+        "tp": 323,
+        "matrix": [
+          [
+            1388,
+            161
+          ],
+          [
+            238,
+            323
+          ]
+        ]
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0026,
+          "tpr": 0.0214
+        },
+        {
+          "fpr": 0.0058,
+          "tpr": 0.066
+        },
+        {
+          "fpr": 0.0084,
+          "tpr": 0.1408
+        },
+        {
+          "fpr": 0.0116,
+          "tpr": 0.1889
+        },
+        {
+          "fpr": 0.0148,
+          "tpr": 0.2014
+        },
+        {
+          "fpr": 0.0219,
+          "tpr": 0.2674
+        },
+        {
+          "fpr": 0.0265,
+          "tpr": 0.2923
+        },
+        {
+          "fpr": 0.0329,
+          "tpr": 0.3066
+        },
+        {
+          "fpr": 0.0374,
+          "tpr": 0.3137
+        },
+        {
+          "fpr": 0.0426,
+          "tpr": 0.3422
+        },
+        {
+          "fpr": 0.0465,
+          "tpr": 0.385
+        },
+        {
+          "fpr": 0.0504,
+          "tpr": 0.4046
+        },
+        {
+          "fpr": 0.0562,
+          "tpr": 0.4225
+        },
+        {
+          "fpr": 0.0607,
+          "tpr": 0.4367
+        },
+        {
+          "fpr": 0.0639,
+          "tpr": 0.4456
+        },
+        {
+          "fpr": 0.0684,
+          "tpr": 0.4724
+        },
+        {
+          "fpr": 0.073,
+          "tpr": 0.4902
+        },
+        {
+          "fpr": 0.0788,
+          "tpr": 0.5152
+        },
+        {
+          "fpr": 0.0859,
+          "tpr": 0.5276
+        },
+        {
+          "fpr": 0.0904,
+          "tpr": 0.5508
+        },
+        {
+          "fpr": 0.0981,
+          "tpr": 0.5633
+        },
+        {
+          "fpr": 0.1039,
+          "tpr": 0.5758
+        },
+        {
+          "fpr": 0.111,
+          "tpr": 0.5936
+        },
+        {
+          "fpr": 0.1175,
+          "tpr": 0.6078
+        },
+        {
+          "fpr": 0.1259,
+          "tpr": 0.6203
+        },
+        {
+          "fpr": 0.1311,
+          "tpr": 0.631
+        },
+        {
+          "fpr": 0.142,
+          "tpr": 0.6417
+        },
+        {
+          "fpr": 0.1543,
+          "tpr": 0.6667
+        },
+        {
+          "fpr": 0.1595,
+          "tpr": 0.6791
+        },
+        {
+          "fpr": 0.1724,
+          "tpr": 0.6881
+        },
+        {
+          "fpr": 0.1775,
+          "tpr": 0.6988
+        },
+        {
+          "fpr": 0.1866,
+          "tpr": 0.7148
+        },
+        {
+          "fpr": 0.1988,
+          "tpr": 0.7237
+        },
+        {
+          "fpr": 0.2117,
+          "tpr": 0.7398
+        },
+        {
+          "fpr": 0.2189,
+          "tpr": 0.7611
+        },
+        {
+          "fpr": 0.2292,
+          "tpr": 0.7772
+        },
+        {
+          "fpr": 0.2337,
+          "tpr": 0.7861
+        },
+        {
+          "fpr": 0.2531,
+          "tpr": 0.7968
+        },
+        {
+          "fpr": 0.2602,
+          "tpr": 0.8057
+        },
+        {
+          "fpr": 0.2763,
+          "tpr": 0.82
+        },
+        {
+          "fpr": 0.2886,
+          "tpr": 0.8324
+        },
+        {
+          "fpr": 0.3034,
+          "tpr": 0.8431
+        },
+        {
+          "fpr": 0.3125,
+          "tpr": 0.8538
+        },
+        {
+          "fpr": 0.3409,
+          "tpr": 0.8645
+        },
+        {
+          "fpr": 0.3499,
+          "tpr": 0.8734
+        },
+        {
+          "fpr": 0.3622,
+          "tpr": 0.8859
+        },
+        {
+          "fpr": 0.3686,
+          "tpr": 0.8948
+        },
+        {
+          "fpr": 0.3893,
+          "tpr": 0.9037
+        },
+        {
+          "fpr": 0.4067,
+          "tpr": 0.9127
+        },
+        {
+          "fpr": 0.4183,
+          "tpr": 0.9216
+        },
+        {
+          "fpr": 0.4267,
+          "tpr": 0.9305
+        },
+        {
+          "fpr": 0.4564,
+          "tpr": 0.9394
+        },
+        {
+          "fpr": 0.4932,
+          "tpr": 0.9483
+        },
+        {
+          "fpr": 0.5197,
+          "tpr": 0.9572
+        },
+        {
+          "fpr": 0.5584,
+          "tpr": 0.9661
+        },
+        {
+          "fpr": 0.5739,
+          "tpr": 0.975
+        },
+        {
+          "fpr": 0.5907,
+          "tpr": 0.9822
+        },
+        {
+          "fpr": 0.6669,
+          "tpr": 0.9911
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "description": "Ensemble of 500 regularized decision trees matching the notebook's configuration (max_features='sqrt', max_leaf_nodes=30) with leak-free one-hot preprocessing.",
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_features": "sqrt",
+        "max_leaf_nodes": 30,
+        "oob_score": true,
+        "random_state": 50
+      },
+      "test_samples": 2110,
+      "metrics": {
+        "accuracy": 0.81,
+        "precision_churn": 0.698,
+        "recall_churn": 0.5027,
+        "f1_churn": 0.5845,
+        "precision_weighted": 0.7997,
+        "recall_weighted": 0.81,
+        "f1_weighted": 0.7991,
+        "roc_auc": 0.8582,
+        "pr_auc": 0.6827
+      },
+      "class_report": {
+        "retained": {
+          "precision": 0.8365,
+          "recall": 0.9212,
+          "f1_score": 0.8768,
+          "support": 1549
+        },
+        "churned": {
+          "precision": 0.698,
+          "recall": 0.5027,
+          "f1_score": 0.5845,
+          "support": 561
+        }
+      },
+      "confusion_matrix": {
+        "tn": 1427,
+        "fp": 122,
+        "fn": 279,
+        "tp": 282,
+        "matrix": [
+          [
+            1427,
+            122
+          ],
+          [
+            279,
+            282
+          ]
+        ]
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0052,
+          "tpr": 0.1016
+        },
+        {
+          "fpr": 0.0084,
+          "tpr": 0.1497
+        },
+        {
+          "fpr": 0.0129,
+          "tpr": 0.1676
+        },
+        {
+          "fpr": 0.0174,
+          "tpr": 0.2246
+        },
+        {
+          "fpr": 0.0226,
+          "tpr": 0.2513
+        },
+        {
+          "fpr": 0.0278,
+          "tpr": 0.2709
+        },
+        {
+          "fpr": 0.0342,
+          "tpr": 0.2959
+        },
+        {
+          "fpr": 0.0387,
+          "tpr": 0.3102
+        },
+        {
+          "fpr": 0.0426,
+          "tpr": 0.3387
+        },
+        {
+          "fpr": 0.0478,
+          "tpr": 0.3529
+        },
+        {
+          "fpr": 0.0523,
+          "tpr": 0.3904
+        },
+        {
+          "fpr": 0.0581,
+          "tpr": 0.4242
+        },
+        {
+          "fpr": 0.0633,
+          "tpr": 0.4528
+        },
+        {
+          "fpr": 0.0704,
+          "tpr": 0.4724
+        },
+        {
+          "fpr": 0.0781,
+          "tpr": 0.5027
+        },
+        {
+          "fpr": 0.0846,
+          "tpr": 0.5187
+        },
+        {
+          "fpr": 0.0923,
+          "tpr": 0.5365
+        },
+        {
+          "fpr": 0.0975,
+          "tpr": 0.549
+        },
+        {
+          "fpr": 0.1039,
+          "tpr": 0.5651
+        },
+        {
+          "fpr": 0.113,
+          "tpr": 0.5811
+        },
+        {
+          "fpr": 0.1214,
+          "tpr": 0.5989
+        },
+        {
+          "fpr": 0.1291,
+          "tpr": 0.6132
+        },
+        {
+          "fpr": 0.1349,
+          "tpr": 0.6257
+        },
+        {
+          "fpr": 0.1401,
+          "tpr": 0.6417
+        },
+        {
+          "fpr": 0.1472,
+          "tpr": 0.6667
+        },
+        {
+          "fpr": 0.1562,
+          "tpr": 0.6774
+        },
+        {
+          "fpr": 0.1614,
+          "tpr": 0.6952
+        },
+        {
+          "fpr": 0.1756,
+          "tpr": 0.7059
+        },
+        {
+          "fpr": 0.1827,
+          "tpr": 0.7219
+        },
+        {
+          "fpr": 0.1943,
+          "tpr": 0.738
+        },
+        {
+          "fpr": 0.2137,
+          "tpr": 0.7487
+        },
+        {
+          "fpr": 0.2247,
+          "tpr": 0.7629
+        },
+        {
+          "fpr": 0.2343,
+          "tpr": 0.779
+        },
+        {
+          "fpr": 0.2427,
+          "tpr": 0.7879
+        },
+        {
+          "fpr": 0.255,
+          "tpr": 0.8039
+        },
+        {
+          "fpr": 0.2699,
+          "tpr": 0.8146
+        },
+        {
+          "fpr": 0.2828,
+          "tpr": 0.8271
+        },
+        {
+          "fpr": 0.2957,
+          "tpr": 0.8414
+        },
+        {
+          "fpr": 0.3047,
+          "tpr": 0.8503
+        },
+        {
+          "fpr": 0.3189,
+          "tpr": 0.861
+        },
+        {
+          "fpr": 0.3376,
+          "tpr": 0.877
+        },
+        {
+          "fpr": 0.3596,
+          "tpr": 0.8877
+        },
+        {
+          "fpr": 0.3751,
+          "tpr": 0.902
+        },
+        {
+          "fpr": 0.3932,
+          "tpr": 0.9144
+        },
+        {
+          "fpr": 0.4222,
+          "tpr": 0.9287
+        },
+        {
+          "fpr": 0.4461,
+          "tpr": 0.9376
+        },
+        {
+          "fpr": 0.4693,
+          "tpr": 0.9501
+        },
+        {
+          "fpr": 0.5107,
+          "tpr": 0.959
+        },
+        {
+          "fpr": 0.5629,
+          "tpr": 0.9697
+        },
+        {
+          "fpr": 0.6333,
+          "tpr": 0.9786
+        },
+        {
+          "fpr": 0.6695,
+          "tpr": 0.9893
+        },
+        {
+          "fpr": 0.7295,
+          "tpr": 0.9947
+        },
+        {
+          "fpr": 0.8057,
+          "tpr": 0.9982
+        },
+        {
+          "fpr": 0.8412,
+          "tpr": 0.9982
+        },
+        {
+          "fpr": 0.9051,
+          "tpr": 0.9982
+        },
+        {
+          "fpr": 0.9258,
+          "tpr": 0.9982
+        },
+        {
+          "fpr": 0.9496,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 0.9742,
+          "tpr": 1.0
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    {
+      "key": "decision_tree",
+      "name": "Decision Tree",
+      "description": "Interpretable depth-constrained tree classifier (imported in notebook Cell 2 and rigorously evaluated here with pruning to avoid overfitting).",
+      "hyperparameters": {
+        "max_depth": 6,
+        "min_samples_leaf": 20,
+        "random_state": 40
+      },
+      "test_samples": 2110,
+      "metrics": {
+        "accuracy": 0.781,
+        "precision_churn": 0.5915,
+        "recall_churn": 0.5704,
+        "f1_churn": 0.5808,
+        "precision_weighted": 0.7786,
+        "recall_weighted": 0.781,
+        "f1_weighted": 0.7798,
+        "roc_auc": 0.8339,
+        "pr_auc": 0.6204
+      },
+      "class_report": {
+        "retained": {
+          "precision": 0.8464,
+          "recall": 0.8573,
+          "f1_score": 0.8518,
+          "support": 1549
+        },
+        "churned": {
+          "precision": 0.5915,
+          "recall": 0.5704,
+          "f1_score": 0.5808,
+          "support": 561
+        }
+      },
+      "confusion_matrix": {
+        "tn": 1328,
+        "fp": 221,
+        "fn": 241,
+        "tp": 320,
+        "matrix": [
+          [
+            1328,
+            221
+          ],
+          [
+            241,
+            320
+          ]
+        ]
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.016
+        },
+        {
+          "fpr": 0.0013,
+          "tpr": 0.066
+        },
+        {
+          "fpr": 0.0045,
+          "tpr": 0.0695
+        },
+        {
+          "fpr": 0.0284,
+          "tpr": 0.2246
+        },
+        {
+          "fpr": 0.031,
+          "tpr": 0.2656
+        },
+        {
+          "fpr": 0.0413,
+          "tpr": 0.3226
+        },
+        {
+          "fpr": 0.0471,
+          "tpr": 0.3262
+        },
+        {
+          "fpr": 0.0807,
+          "tpr": 0.4207
+        },
+        {
+          "fpr": 0.1356,
+          "tpr": 0.5401
+        },
+        {
+          "fpr": 0.1388,
+          "tpr": 0.5437
+        },
+        {
+          "fpr": 0.1427,
+          "tpr": 0.5704
+        },
+        {
+          "fpr": 0.1562,
+          "tpr": 0.59
+        },
+        {
+          "fpr": 0.184,
+          "tpr": 0.6684
+        },
+        {
+          "fpr": 0.1892,
+          "tpr": 0.672
+        },
+        {
+          "fpr": 0.2001,
+          "tpr": 0.6863
+        },
+        {
+          "fpr": 0.2085,
+          "tpr": 0.7077
+        },
+        {
+          "fpr": 0.2156,
+          "tpr": 0.7291
+        },
+        {
+          "fpr": 0.2279,
+          "tpr": 0.7398
+        },
+        {
+          "fpr": 0.2369,
+          "tpr": 0.7469
+        },
+        {
+          "fpr": 0.2692,
+          "tpr": 0.8004
+        },
+        {
+          "fpr": 0.2782,
+          "tpr": 0.8128
+        },
+        {
+          "fpr": 0.2976,
+          "tpr": 0.836
+        },
+        {
+          "fpr": 0.3241,
+          "tpr": 0.8538
+        },
+        {
+          "fpr": 0.326,
+          "tpr": 0.8627
+        },
+        {
+          "fpr": 0.3383,
+          "tpr": 0.8841
+        },
+        {
+          "fpr": 0.3564,
+          "tpr": 0.8966
+        },
+        {
+          "fpr": 0.3719,
+          "tpr": 0.8984
+        },
+        {
+          "fpr": 0.3828,
+          "tpr": 0.9055
+        },
+        {
+          "fpr": 0.3919,
+          "tpr": 0.9055
+        },
+        {
+          "fpr": 0.4274,
+          "tpr": 0.9144
+        },
+        {
+          "fpr": 0.4364,
+          "tpr": 0.9216
+        },
+        {
+          "fpr": 0.4403,
+          "tpr": 0.9234
+        },
+        {
+          "fpr": 0.4454,
+          "tpr": 0.9234
+        },
+        {
+          "fpr": 0.4674,
+          "tpr": 0.934
+        },
+        {
+          "fpr": 0.4745,
+          "tpr": 0.934
+        },
+        {
+          "fpr": 0.4919,
+          "tpr": 0.9358
+        },
+        {
+          "fpr": 0.5126,
+          "tpr": 0.9465
+        },
+        {
+          "fpr": 0.5274,
+          "tpr": 0.9483
+        },
+        {
+          "fpr": 0.5771,
+          "tpr": 0.9537
+        },
+        {
+          "fpr": 0.6198,
+          "tpr": 0.9715
+        },
+        {
+          "fpr": 0.6281,
+          "tpr": 0.9715
+        },
+        {
+          "fpr": 0.6346,
+          "tpr": 0.975
+        },
+        {
+          "fpr": 0.6482,
+          "tpr": 0.9786
+        },
+        {
+          "fpr": 0.7108,
+          "tpr": 0.9786
+        },
+        {
+          "fpr": 0.7928,
+          "tpr": 0.9822
+        },
+        {
+          "fpr": 0.9509,
+          "tpr": 0.9857
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    {
+      "key": "svm",
+      "name": "Support Vector Machine (SVC)",
+      "description": "RBF-kernel Support Vector Classifier with Platt probability scaling enabled for ROC-AUC and churn probability scoring.",
+      "hyperparameters": {
+        "kernel": "rbf",
+        "probability": true,
+        "random_state": 1
+      },
+      "test_samples": 2110,
+      "metrics": {
+        "accuracy": 0.8085,
+        "precision_churn": 0.6838,
+        "recall_churn": 0.5205,
+        "f1_churn": 0.5911,
+        "precision_weighted": 0.7986,
+        "recall_weighted": 0.8085,
+        "f1_weighted": 0.7995,
+        "roc_auc": 0.8072,
+        "pr_auc": 0.6469
+      },
+      "class_report": {
+        "retained": {
+          "precision": 0.8402,
+          "recall": 0.9128,
+          "f1_score": 0.875,
+          "support": 1549
+        },
+        "churned": {
+          "precision": 0.6838,
+          "recall": 0.5205,
+          "f1_score": 0.5911,
+          "support": 561
+        }
+      },
+      "confusion_matrix": {
+        "tn": 1414,
+        "fp": 135,
+        "fn": 269,
+        "tp": 292,
+        "matrix": [
+          [
+            1414,
+            135
+          ],
+          [
+            269,
+            292
+          ]
+        ]
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0026,
+          "tpr": 0.0553
+        },
+        {
+          "fpr": 0.0065,
+          "tpr": 0.0998
+        },
+        {
+          "fpr": 0.0097,
+          "tpr": 0.1551
+        },
+        {
+          "fpr": 0.0148,
+          "tpr": 0.1676
+        },
+        {
+          "fpr": 0.0187,
+          "tpr": 0.2139
+        },
+        {
+          "fpr": 0.0245,
+          "tpr": 0.2496
+        },
+        {
+          "fpr": 0.0291,
+          "tpr": 0.2674
+        },
+        {
+          "fpr": 0.0329,
+          "tpr": 0.3084
+        },
+        {
+          "fpr": 0.0368,
+          "tpr": 0.3262
+        },
+        {
+          "fpr": 0.0433,
+          "tpr": 0.3547
+        },
+        {
+          "fpr": 0.0484,
+          "tpr": 0.369
+        },
+        {
+          "fpr": 0.0516,
+          "tpr": 0.3993
+        },
+        {
+          "fpr": 0.0581,
+          "tpr": 0.4349
+        },
+        {
+          "fpr": 0.0633,
+          "tpr": 0.4492
+        },
+        {
+          "fpr": 0.0678,
+          "tpr": 0.4724
+        },
+        {
+          "fpr": 0.0755,
+          "tpr": 0.4955
+        },
+        {
+          "fpr": 0.0807,
+          "tpr": 0.508
+        },
+        {
+          "fpr": 0.0872,
+          "tpr": 0.5223
+        },
+        {
+          "fpr": 0.0923,
+          "tpr": 0.5365
+        },
+        {
+          "fpr": 0.0962,
+          "tpr": 0.5526
+        },
+        {
+          "fpr": 0.1052,
+          "tpr": 0.5615
+        },
+        {
+          "fpr": 0.1156,
+          "tpr": 0.5758
+        },
+        {
+          "fpr": 0.1201,
+          "tpr": 0.5882
+        },
+        {
+          "fpr": 0.1272,
+          "tpr": 0.6007
+        },
+        {
+          "fpr": 0.1356,
+          "tpr": 0.6132
+        },
+        {
+          "fpr": 0.1414,
+          "tpr": 0.6364
+        },
+        {
+          "fpr": 0.1511,
+          "tpr": 0.6524
+        },
+        {
+          "fpr": 0.1582,
+          "tpr": 0.6667
+        },
+        {
+          "fpr": 0.1659,
+          "tpr": 0.6791
+        },
+        {
+          "fpr": 0.175,
+          "tpr": 0.6934
+        },
+        {
+          "fpr": 0.1885,
+          "tpr": 0.7041
+        },
+        {
+          "fpr": 0.2021,
+          "tpr": 0.7166
+        },
+        {
+          "fpr": 0.213,
+          "tpr": 0.7291
+        },
+        {
+          "fpr": 0.2318,
+          "tpr": 0.7415
+        },
+        {
+          "fpr": 0.2544,
+          "tpr": 0.7504
+        },
+        {
+          "fpr": 0.266,
+          "tpr": 0.7647
+        },
+        {
+          "fpr": 0.2789,
+          "tpr": 0.779
+        },
+        {
+          "fpr": 0.2995,
+          "tpr": 0.7879
+        },
+        {
+          "fpr": 0.3125,
+          "tpr": 0.7986
+        },
+        {
+          "fpr": 0.3273,
+          "tpr": 0.8128
+        },
+        {
+          "fpr": 0.3583,
+          "tpr": 0.8217
+        },
+        {
+          "fpr": 0.3673,
+          "tpr": 0.8324
+        },
+        {
+          "fpr": 0.3938,
+          "tpr": 0.8449
+        },
+        {
+          "fpr": 0.4099,
+          "tpr": 0.8556
+        },
+        {
+          "fpr": 0.4351,
+          "tpr": 0.8645
+        },
+        {
+          "fpr": 0.4622,
+          "tpr": 0.8734
+        },
+        {
+          "fpr": 0.5771,
+          "tpr": 0.8824
+        },
+        {
+          "fpr": 0.6275,
+          "tpr": 0.8913
+        },
+        {
+          "fpr": 0.6649,
+          "tpr": 0.9002
+        },
+        {
+          "fpr": 0.7411,
+          "tpr": 0.9091
+        },
+        {
+          "fpr": 0.7695,
+          "tpr": 0.9198
+        },
+        {
+          "fpr": 0.7844,
+          "tpr": 0.9287
+        },
+        {
+          "fpr": 0.8102,
+          "tpr": 0.9394
+        },
+        {
+          "fpr": 0.8354,
+          "tpr": 0.9483
+        },
+        {
+          "fpr": 0.8883,
+          "tpr": 0.9608
+        },
+        {
+          "fpr": 0.9193,
+          "tpr": 0.9697
+        },
+        {
+          "fpr": 0.9458,
+          "tpr": 0.9786
+        },
+        {
+          "fpr": 0.9626,
+          "tpr": 0.9911
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    {
+      "key": "knn",
+      "name": "K-Nearest Neighbors",
+      "description": "Distance-based neighbor classifier (k=11) over standardized numeric and one-hot encoded service attributes.",
+      "hyperparameters": {
+        "n_neighbors": 11
+      },
+      "test_samples": 2110,
+      "metrics": {
+        "accuracy": 0.782,
+        "precision_churn": 0.5933,
+        "recall_churn": 0.5722,
+        "f1_churn": 0.5826,
+        "precision_weighted": 0.7796,
+        "recall_weighted": 0.782,
+        "f1_weighted": 0.7807,
+        "roc_auc": 0.8163,
+        "pr_auc": 0.5672
+      },
+      "class_report": {
+        "retained": {
+          "precision": 0.847,
+          "recall": 0.858,
+          "f1_score": 0.8525,
+          "support": 1549
+        },
+        "churned": {
+          "precision": 0.5933,
+          "recall": 0.5722,
+          "f1_score": 0.5826,
+          "support": 561
+        }
+      },
+      "confusion_matrix": {
+        "tn": 1329,
+        "fp": 220,
+        "fn": 240,
+        "tp": 321,
+        "matrix": [
+          [
+            1329,
+            220
+          ],
+          [
+            240,
+            321
+          ]
+        ]
+      },
+      "roc_curve": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0006,
+          "tpr": 0.0053
+        },
+        {
+          "fpr": 0.0039,
+          "tpr": 0.0517
+        },
+        {
+          "fpr": 0.0239,
+          "tpr": 0.1497
+        },
+        {
+          "fpr": 0.0529,
+          "tpr": 0.2727
+        },
+        {
+          "fpr": 0.0943,
+          "tpr": 0.4207
+        },
+        {
+          "fpr": 0.142,
+          "tpr": 0.5722
+        },
+        {
+          "fpr": 0.2066,
+          "tpr": 0.6916
+        },
+        {
+          "fpr": 0.2879,
+          "tpr": 0.7932
+        },
+        {
+          "fpr": 0.3925,
+          "tpr": 0.8645
+        },
+        {
+          "fpr": 0.4997,
+          "tpr": 0.9198
+        },
+        {
+          "fpr": 0.6779,
+          "tpr": 0.9733
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    }
+  ],
+  "notebook_baseline_models": [
+    {
+      "name": "Random Forest (Notebook)",
+      "accuracy": 0.8137,
+      "precision_churn": 0.71,
+      "recall_churn": 0.51,
+      "f1_churn": 0.59,
+      "roc_auc": null,
+      "notes": "Notebook Cell 43-44: 500 trees, max_leaf_nodes=30, LabelEncoder applied pre-split."
+    },
+    {
+      "name": "SVM (Notebook)",
+      "accuracy": 0.8076,
+      "precision_churn": 0.69,
+      "recall_churn": 0.5,
+      "f1_churn": 0.58,
+      "roc_auc": null,
+      "notes": "Notebook Cell 41-42: SVC(random_state=1), LabelEncoder applied pre-split."
+    },
+    {
+      "name": "Logistic Regression (Notebook)",
+      "accuracy": 0.8043,
+      "precision_churn": 0.65,
+      "recall_churn": 0.57,
+      "f1_churn": 0.61,
+      "roc_auc": null,
+      "notes": "Notebook Cell 47-48: default LogisticRegression(), LabelEncoder applied pre-split."
+    },
+    {
+      "name": "KNN (Notebook)",
+      "accuracy": 0.7758,
+      "precision_churn": 0.59,
+      "recall_churn": 0.52,
+      "f1_churn": 0.55,
+      "roc_auc": null,
+      "notes": "Notebook Cell 39-40: KNeighborsClassifier(n_neighbors=11), LabelEncoder applied pre-split."
+    }
+  ]
+}

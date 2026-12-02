@@ -1,0 +1,235 @@
+{
+  "selected_model_name": "Random Forest",
+  "selected_model_importance": [
+    {
+      "feature": "Contract",
+      "importance": 0.2031,
+      "raw_score": 0.2031,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "tenure",
+      "importance": 0.139,
+      "raw_score": 0.139,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "InternetService",
+      "importance": 0.1015,
+      "raw_score": 0.1015,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.098,
+      "raw_score": 0.098,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "OnlineSecurity",
+      "importance": 0.095,
+      "raw_score": 0.095,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "TechSupport",
+      "importance": 0.0891,
+      "raw_score": 0.0891,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PaymentMethod",
+      "importance": 0.0803,
+      "raw_score": 0.0803,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.0552,
+      "raw_score": 0.0552,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "OnlineBackup",
+      "importance": 0.0324,
+      "raw_score": 0.0324,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "DeviceProtection",
+      "importance": 0.0287,
+      "raw_score": 0.0287,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PaperlessBilling",
+      "importance": 0.0153,
+      "raw_score": 0.0153,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "StreamingMovies",
+      "importance": 0.0146,
+      "raw_score": 0.0146,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "StreamingTV",
+      "importance": 0.0135,
+      "raw_score": 0.0135,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "SeniorCitizen",
+      "importance": 0.0077,
+      "raw_score": 0.0077,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "MultipleLines",
+      "importance": 0.0074,
+      "raw_score": 0.0074,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "Partner",
+      "importance": 0.0061,
+      "raw_score": 0.0061,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "Dependents",
+      "importance": 0.0054,
+      "raw_score": 0.0054,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "gender",
+      "importance": 0.0041,
+      "raw_score": 0.0041,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PhoneService",
+      "importance": 0.0037,
+      "raw_score": 0.0037,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    }
+  ],
+  "random_forest_importance": [
+    {
+      "feature": "Contract",
+      "importance": 0.2031,
+      "raw_score": 0.2031,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "tenure",
+      "importance": 0.139,
+      "raw_score": 0.139,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "InternetService",
+      "importance": 0.1015,
+      "raw_score": 0.1015,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.098,
+      "raw_score": 0.098,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "OnlineSecurity",
+      "importance": 0.095,
+      "raw_score": 0.095,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "TechSupport",
+      "importance": 0.0891,
+      "raw_score": 0.0891,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PaymentMethod",
+      "importance": 0.0803,
+      "raw_score": 0.0803,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.0552,
+      "raw_score": 0.0552,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "OnlineBackup",
+      "importance": 0.0324,
+      "raw_score": 0.0324,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "DeviceProtection",
+      "importance": 0.0287,
+      "raw_score": 0.0287,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PaperlessBilling",
+      "importance": 0.0153,
+      "raw_score": 0.0153,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "StreamingMovies",
+      "importance": 0.0146,
+      "raw_score": 0.0146,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "StreamingTV",
+      "importance": 0.0135,
+      "raw_score": 0.0135,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "SeniorCitizen",
+      "importance": 0.0077,
+      "raw_score": 0.0077,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "MultipleLines",
+      "importance": 0.0074,
+      "raw_score": 0.0074,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "Partner",
+      "importance": 0.0061,
+      "raw_score": 0.0061,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "Dependents",
+      "importance": 0.0054,
+      "raw_score": 0.0054,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "gender",
+      "importance": 0.0041,
+      "raw_score": 0.0041,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    },
+    {
+      "feature": "PhoneService",
+      "importance": 0.0037,
+      "raw_score": 0.0037,
+      "method": "Mean Decrease in Impurity (Gini Importance)"
+    }
+  ]
+}
